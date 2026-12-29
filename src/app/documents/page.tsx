@@ -1,0 +1,4 @@
+import type { Metadata } from "next";
+import { ShieldAlert } from "lucide-react";
+export const metadata: Metadata = { title: "Documents", description: "Publicly approved pharmacy documents." };
+export default function DocumentsPage(){return <main className="mx-auto max-w-5xl px-5 py-12 sm:px-8 lg:px-10"><h1 className="text-4xl font-bold text-[#10233e]">Public documents</h1><p className="mt-4 max-w-2xl text-slate-600">Only explicitly approved and verified documents are displayed publicly.</p><div className="surface mt-8 flex gap-4 rounded-2xl p-6"><ShieldAlert className="h-6 w-6 shrink-0 text-amber-600" /><div><h2 className="font-bold text-[#10233e]">No verified documents published</h2><p className="mt-2 text-sm leading-6 text-slate-500">No fake certificates or demonstration documents are presented as official. Verified documents will appear here in real pharmacy mode.</p></div></div></main>}

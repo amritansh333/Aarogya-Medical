@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pharmacy Website
 
-## Getting Started
+A reusable Next.js application for one independently deployed medical store.
 
-First, run the development server:
+## Technology
 
-```bash
+- Next.js App Router
+- React and TypeScript
+- Tailwind CSS
+- Mongoose and MongoDB Atlas
+- Zod
+- Lucide React
+
+Public pharmacy, pharmacist and licence details must come from MongoDB in later implementation stages. The current homepage and medicine screen use explicitly labelled demonstration data only.
+
+## Architecture
+
+- `src/app`: App Router public and future admin routes
+- `src/components/public`: shared public UI
+- `src/content`: temporary demonstration content only
+- `src/lib/mongodb.ts`: development-safe cached Mongoose connection
+- `src/models`: future Mongoose schemas
+- `src/services`: future database and business logic
+- `src/lib/validations`: future Zod schemas
+
+## Environment
+
+Copy `.env.example` to `.env.local` and set `MONGODB_URI` and `NEXT_PUBLIC_SITE_URL`. Never commit `.env.local`.
+
+## Run locally
+
+```powershell
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## MongoDB and seed data
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env` and configure `MONGODB_URI`, `DATABASE_NAME`, `NEXT_PUBLIC_SITE_URL`, `AUTH_SECRET`, and stock thresholds.
 
-## Learn More
+```powershell
+npm run db:verify
+npm run db:seed
+```
 
-To learn more about Next.js, take a look at the following resources:
+The seed is idempotent and creates 40 clearly marked demonstration medicine records, a demonstration pharmacy, pharmacist profile, stock records, and stock history. It never deletes existing records.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Initial admin provisioning
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Set `ADMIN_BOOTSTRAP_EMAIL` and `ADMIN_BOOTSTRAP_PASSWORD` temporarily, run `npm run db:seed`, then remove or leave the bootstrap variables unset. The initial administrator is created with a bcrypt password hash.
 
-## Deploy on Vercel
+```text
+ADMIN_BOOTSTRAP_EMAIL=owner@example.com
+ADMIN_BOOTSTRAP_PASSWORD=<strong-password-of-at-least-8-characters>
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open `/admin/login` and sign in. All admin mutations verify the server-side session.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Validate
+
+```powershell
+npm run lint
+npm run build
+```
